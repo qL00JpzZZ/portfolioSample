@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <meta charset="utf-8" />
+        <title>Blog - My Portfolio</title>
+        <meta name="description" content="技術ブログや日々の学習の記録" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link
+            rel="stylesheet"
+            href="https://unpkg.com/ress/dist/ress.min.css"
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Philosopher&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+
+    <body>
+        <style>
+            .paragraph {
+                color: rgb(39, 207, 216);
+            }
+
+            .blog-contents {
+                display: block;
+            }
+
+            .blog-contents .post,
+            .blog-contents .sidebar {
+                width: 100%;
+            }
+
+            .blog-contents .sidebar {
+                margin-top: 3rem;
+            }
+
+            .blog-contents .post + .post {
+                margin-top: 3rem;
+            }
+        </style>
+
+        <div class="sub-cover cover-blog">
+            <header class="page-header wrapper">
+                <h1 class="align-center">
+                    <a href="index.html" class="logo-text font-english"
+                        >My Portfolio</a
+                    >
+                </h1>
+                <nav>
+                    <ul class="main-nav font-english">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="works.html">Works</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </nav>
+            </header>
+            <h2 class="page-title font-english">Blog</h2>
+        </div>
+
+        <main class="wrapper blog-contents">
+            <article class="post" id="java">
+                <header>
+                    <h2 class="post-title">Java - 山手線ゲームのプログラム開設</h2>
+                    <div class="post-info">
+                        <time class="post-date" datetime="2026-05-13"
+                            >2026年5月13日</time
+                        >
+                    </div>
+                </header>
+                <img
+                    class="post-thumbnail"
+                    src="images/JAVAborg.png"
+                    alt="コーディング画面"
+                />
+                <p>今回はJAVAで山手線のプログラムを作成したときの記事です。</br>今回の山手線はユーザーとCPとの1対1の勝負を想定し、
+                CPとユーザーが互いにミスなく山手線の全駅を言い切ることができた時にユーザーの勝利となります。それまでにユーザー側がミスをすると、CPの勝利となります。
+                それでは今回のプログラムで勝敗が決まる条件について考えていきます。</br>条件は以下の3つになります。</br></p>
+                <h3>①ユーザーが山手線以外の駅を入力した時(CPの勝利)</h3>
+                <h3>②ユーザーがすでに出た駅を入力した時(CPの勝利)</h3>
+                <h3>③上記2つのが起こらずに山手線の全駅がCP、ユーザーのどちらかから出た時(ユーザーの勝利)</h3>
+                <p>ここからは実際のソースコードと見比べながら解説をしていきます。</br>プログラムの各変数の役割は以下のようになっています。</br>
+                stations=山手線の駅名を保存する配列。</br>
+                used=各駅が使用済みか管理する配列。</br>
+                usedCount=使用済み駅数を数える変数。</br>
+                reader=キーボード入力を受け取るためのオブジェクト。</br>
+                input=入力された駅名を保存する変数。</br>
+                index=入力駅が配列の何番目かを保存する変数。</br>
+                i=配列を順番に調べるための繰り返し用変数。</br></p>
+                <h3 class="paragraph">・Whileループ内の解説</h3>
+                <img src="images/While.png" />
+                <p>Whileループ内では勝敗判定とCPの駅の出力を行っています。Whileのループ条件はTrueとなっているため、breakが実行されるまでループし続ける設定になっています。
+                ここからはループ内の各要素について説明していきます。</p>
+                <img src="images/input.png" />
+                <p>ここでは入力処理と入力が山手線の駅にあるかどうかを判定しています。標準入力で受け取って文字列に変換したオブジェクトの参照値を変数に代入し、forループ内で
+                    山手線の駅が格納されたstationsという配列に含まれているかをequalsメソッドで比較し含まれている場合はstationsの該当駅の添え字を変数Indexに代入します。
+                </p>
+                <img src="images/lose.png" />
+                <p>次に勝敗判定に移ります一つ目のif文ではIndexが-1かどうかを判定しています。Indexは初期値が-1ですが一つ前のForループ内でstationsの添え字が格納されているはずなので、
+                初期値のままということは入力が山手線の駅には含まれていないことになるので、この場合ユーザーの負けとなるのでコンソールに結果を出力しbreak文でWhileループを終了させます。
+                二つ目のIf文では   used配列がTrueかどうかを判定しています。二つ目のIf文が実行されているということは一つ前のIf文の処理が実行されなかったということなので、Indexには
+                stationsの該当駅の添え字が入っているはずなので、該当駅と同じ場所のUsed配列の要素を参照しています。プログラム内ではこの配列の初期化を明記していませんがJavaではクラス内のフィールであれば
+                ブーリアン型の場合デフォルトで初期値がFalseになるので一回目の実行の時は配列内の要素は全てFalseですこの後の処理で使用した駅と同じ場所のUsedの要素にTrueを代入するのでIf文の条件を満たすときは
+                その駅名が既に使われているときなので勝敗をコンソールに出力してループを終了します。
+                </p>
+                <img src="images/Win&CP.png" />
+                <p>今までの条件文でユーザーの入力が正しい駅名でまだ出ていない駅名なのでUsed配列を使用済みにして、UsedCountをインクリメントします。次に
+                    If文でUsedCountがstationsの要素数と同じかどうかを判定します。UsedCountは正しい駅名でかつ駅名が未使用の場合にインクリメントされるためこの条件を満たすときユーザーがミスすることなく全ての駅がで切ったため
+                    ユーさーの勝利としてコンソールに出力し、処理を終了します。</br>最後のForループではCPの駅名の出力を行っていてIf文でUsed配列内の要素がFalseのモノを探しますUsedの要素がFalseということはその位置と同じstations内の駅名が未使用ということになるので
+                    その駅を出力し駅のUsedCountをインクリメントしてForループを終了しますbreak文はこれが書かれた処理内の1番内側のループを終了するのでWhileループは継続します。</br>このような内容で今回の課題は完成します。
+                </p>
+            </article>
+
+            <section id="sql" class="post">
+                <header>
+                    <h2 class="post-title">SQL</h2>
+                </header>
+                <p>SQLの記事一覧をここに記述</p>
+            </section>
+
+            <section id="htmlcss" class="post">
+                <header>
+                    <h2 class="post-title">HTML/CSS</h2>
+                </header>
+                <p>HTML/CSSの記事一覧をここに記述</p>
+            </section>
+
+            <section id="spring" class="post">
+                <header>
+                    <h2 class="post-title">Spring</h2>
+                </header>
+                <p>Springの記事一覧をここに記述</p>
+            </section>
+
+            <aside class="sidebar">
+                <h3 class="heading-medium font-english">Category</h3>
+                <ul class="side-menu">
+                    <li><a href="#java">Java</a></li>
+                    <li><a href="#sql">SQL</a></li>
+                    <li><a href="#htmlcss">HTML/CSS</a></li>
+                    <li><a href="#spring">Spring</a></li>
+                </ul>
+            </aside>
+        </main>
+
+        <footer class="page-footer">
+            <h3 class="heading-large font-english">Contact & Info</h3>
+            <table class="info">
+                <tr>
+                    <th>Email</th>
+                    <td>contact@example.com</td>
+                </tr>
+                <tr>
+                    <th>GitHub</th>
+                    <td><a href="https://github.com/">@your_github</a></td>
+                </tr>
+            </table>
+            <div class="copyright">
+                <small>&copy; 2026 My Portfolio</small>
+            </div>
+        </footer>
+    </body>
+</html>
